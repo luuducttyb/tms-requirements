@@ -8,14 +8,14 @@ assignees: ''
 ---
 
 ## NEED liên quan
-- NEED ID: <!-- vd: NEED-01 -->
-- Mô tả NEED: <!-- tóm tắt 1-2 câu -->
+- NEED ID: <!-- Ví dụ: NEED-01 -->
+- Mô tả NEED: <!-- Tóm tắt 1-2 câu -->
 
 ## Mô tả FEAT
 <!-- Mô tả tính năng: hệ thống cần có khả năng gì? -->
 
 ## Stakeholder được hưởng lợi
-<!-- Ai sẽ dùng tính năng này? -->
+<!-- Ai sẽ sử dụng tính năng này? -->
 
 ## Tiêu chí chấp nhận (Acceptance Criteria)
 - [ ] <!-- Tiêu chí 1 -->
