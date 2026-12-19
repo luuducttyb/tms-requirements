@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: TMS Kanban Project
+    url: https://github.com/users/luuducttyb/projects
+    about: Xem trạng thái và ưu tiên yêu cầu TMS trên Project board.
+  - name: Traceability Matrix
+    url: https://github.com/luuducttyb/tms-requirements/wiki/Traceability
+    about: Xem ma trận NEED-FEAT-UC-SUPL và các GAP.
