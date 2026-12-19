@@ -1,0 +1,25 @@
+name: Check Traceability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'
+permissions:
+  issues: read
+jobs:
+  traceability:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find UC and SUPL gaps
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'all', per_page: 100 });
+            const onlyIssues = issues.filter(i => !i.pull_request);
+            const isUC = i => i.labels.some(l => l.name === 'use-case') || /^UC[- ]/i.test(i.title);
+            const isSUPL = i => i.labels.some(l => l.name === 'non-functional') || /^SUPL[- ]/i.test(i.title);
+            const ucGaps = onlyIssues.filter(i => isUC(i) && !/FEAT[- ]\d+/i.test(i.body || ''));
+            const suplGaps = onlyIssues.filter(i => isSUPL(i) && !/UC[- ]\w+/i.test(i.body || ''));
+            const lines = ['## Traceability check', '', `UC without FEAT: ${ucGaps.length}`, ...ucGaps.map(i => `- #${i.number} ${i.title}`), '', `SUPL without UC: ${suplGaps.length}`, ...suplGaps.map(i => `- #${i.number} ${i.title}`)];
+            await core.summary.addRaw(lines.join('\n')).write();
+            if (ucGaps.length || suplGaps.length) core.setFailed(`Traceability gaps found: ${ucGaps.length} UC, ${suplGaps.length} SUPL`);
